@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Untukmu 💌</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0f1226, #1a1d3a);
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+/* ===== HATI TERBANG ===== */
+.heart-bg {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255, 105, 135, 0.6);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ===== KONTEN ===== */
+.container {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.box {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  background: rgba(255,255,255,0.06);
+  padding: 25px 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.main-heart {
+  font-size: 80px;
+  cursor: pointer;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+#text {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="box">
+    <div class="main-heart" id="heart">❤️</div>
+    <div id="text">sentuh hatinya ya 💗</div>
+  </div>
+</div>
+
+<script>
+/* ===== PESAN ===== */
+const heart = document.getElementById("heart");
+const text = document.getElementById("text");
+
+heart.onclick = () => {
+  text.textContent = `Untukmu vero 💌
+
+Di layar kecil ini,
+ada rasa besar yang diwakilin
+lop you vroo.
+
+— Glor 🤍`;
+};
+
+/* ===== HATI BACKGROUND ===== */
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart-bg";
+  h.innerHTML = "❤";
+
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = Math.random() * 18 + 12 + "px";
+  h.style.animationDuration = Math.random() * 5 + 6 + "s";
+
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 11000);
+}
+
+setInterval(createHeart, 280);
+</script>
+
+</body>
+</html>
